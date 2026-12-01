@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MasterMarket - Global Autonomous Commerce</title>
+    
+    <!-- PWA Manifest injecté directement (Zéro fichier externe) -->
+    <link rel="manifest" href='data:application/json;charset=utf-8,%7B%22name%22%3A%22MasterMarket%22%2C%22short_name%22%3A%22MasterMarket%22%2C%22start_url%22%3A%22./index.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f19%22%2C%22theme_color%22%3A%22%23f97316%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fcdnjs.cloudflare.com%2Fajax%2Flibs%2Ffont-awesome%2F6.4.0%2Fsvgs%2Fsolid%2Fglobe.svg%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D'>
+    <meta name="theme-color" content="#f97316">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#fdf8f6', 500: '#f97316', 600: '#ea580c', 900: '#7c2d12' },
+                        darkBg: '#0b0f19',
+                        cardBg: '#131d31'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-darkBg text-gray-100 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+    <!-- En-tête -->
+    <header class="sticky top-0 z-50 bg-cardBg/90 backdrop-blur-md border-b border-gray-800 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center shadow-lg shadow-brand-500/30">
+                <i class="fa-solid fa-globe text-white text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-gray-200 to-brand-500 bg-clip-text text-transparent">MasterMarket</h1>
+                <p class="text-[10px] text-gray-400 font-mono tracking-wider">Offline-First PWA Core</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2">
+            <span id="offline-badge" class="hidden text-[10px] font-mono bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full border border-amber-500/20">Hors-ligne</span>
+            <span class="flex items-center text-[10px] font-mono bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full border border-emerald-500/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1"></span> gemini-3.6-flash
+            </span>
+        </div>
+    </header>
+
+    <!-- Corps Principal -->
+    <main class="flex-1 pb-24 max-w-md mx-auto w-full p-4 space-y-6">
+
+        <!-- ONGLET : ACCUEIL -->
+        <section id="tab-home" class="space-y-4 tab-content">
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cardBg to-gray-900 border border-gray-800 p-5 shadow-xl">
+                <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl"></div>
+                <h2 class="text-xl font-bold mb-1">Commerce mondial autonome.</h2>
+                <p class="text-xs text-gray-400 mb-4">Application 100% persistante, multilingue et optimisée pour fonctionner même sans connexion.</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-darkBg/60 border border-gray-800/80 rounded-xl p-3">
+                        <span class="text-[10px] text-gray-400 uppercase font-mono">Solde Escrow</span>
+                        <p class="text-lg font-bold text-brand-500" id="home-balance">$4,850.00</p>
+                    </div>
+                    <div class="bg-darkBg/60 border border-gray-800/80 rounded-xl p-3">
+                        <span class="text-[10px] text-gray-400 uppercase font-mono">Mode PWA</span>
+                        <p class="text-lg font-bold text-emerald-400">Actif / Cache OK</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activité Récente -->
+            <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-sm font-bold uppercase text-gray-400">Journal d'Activité</h3>
+                    <button onclick="clearData()" class="text-[10px] text-red-400 hover:underline">Réinitialiser</button>
+                </div>
+                <div id="activity-feed" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- ONGLET : SCANNER & LISTING IA -->
+        <section id="tab-scanner" class="space-y-4 tab-content hidden">
+            <div class="bg-cardBg border border-gray-800 p-5 rounded-2xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-brand-500"></i> Listing & Traduction IA</h2>
+                    <span class="text-xs font-mono text-brand-500">gemini-3.6-flash</span>
+                </div>
+                <p class="text-xs text-gray-400">Décrivez votre produit. L'agent IA génère instantanément la fiche et les traductions mondiales.</p>
+                
+                <div class="space-y-3">
+                    <textarea id="product-prompt" rows="3" class="w-full bg-darkBg border border-gray-800 rounded-xl p-3 text-xs focus:outline-none focus:border-brand-500 text-white" placeholder="Ex: Pièce mécanique forgée sur mesure..."></textarea>
+                    
+                    <button onclick="runAiListing()" id="btn-generate" class="w-full py-3 bg-gradient-to-r from-brand-600 to-amber-500 text-white font-bold rounded-xl text-sm shadow-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-brain"></i> Générer & Traduire
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONGLET : MARCHÉ GLOBAL & TRADUCTION -->
+        <section id="tab-market" class="space-y-4 tab-content hidden">
+            <div class="flex items-center justify-between">
+                <h2 class="font-bold text-base">Marché & Multilingue</h2>
+                <span class="text-[10px] font-mono text-brand-500" id="market-count">0 articles</span>
+            </div>
+
+            <!-- Sélecteur de Langue -->
+            <div class="bg-cardBg border border-gray-800 p-3 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-gray-400 flex items-center gap-2"><i class="fa-solid fa-language text-brand-500"></i> Langue Acheteur :</span>
+                <select id="global-lang-select" onchange="changeGlobalLanguage()" class="bg-darkBg border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-brand-500">
+                    <option value="fr">Français (FR)</option>
+                    <option value="en">English (US/UK)</option>
+                    <option value="ar">العربية (AR)</option>
+                    <option value="es">Español (ES)</option>
+                    <option value="zh">中文 (ZH)</option>
+                </select>
+            </div>
+
+            <div id="market-list" class="space-y-3"></div>
+        </section>
+
+        <!-- ONGLET : PORTEFEUILLE -->
+        <section id="tab-wallet" class="space-y-4 tab-content hidden">
+            <div class="bg-gradient-to-br from-cardBg to-gray-900 border border-gray-800 p-5 rounded-2xl space-y-4">
+                <span class="text-xs text-gray-400 uppercase font-mono">Solde Escrow MasterMarket</span>
+                <div class="flex items-baseline space-x-2">
+                    <h2 class="text-3xl font-extrabold tracking-tight" id="wallet-balance">$4,850.00</h2>
+                    <span class="text-xs text-emerald-400 font-mono">Séquestre actif</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="simulateWithdraw('Bankily')" class="py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition-colors">
+                        Retrait Bankily
+                    </button>
+                    <button onclick="simulateWithdraw('Masrvi')" class="py-2.5 bg-gray-800 hover:bg-gray-700 text-white rounded-xl text-xs font-bold transition-colors">
+                        Retrait Masrvi
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <h3 class="text-sm font-bold uppercase text-gray-400">Passerelles de Paiement Intégrées</h3>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="bg-cardBg border border-emerald-500/30 p-3 rounded-xl">
+                        <p class="font-bold text-emerald-400">Bankily / Masrvi</p>
+                        <p class="text-[10px] text-gray-400">Mobile Money Mauritanie</p>
+                    </div>
+                    <div class="bg-cardBg border border-purple-500/30 p-3 rounded-xl">
+                        <p class="font-bold text-purple-400">Cartes & Crypto</p>
+                        <p class="text-[10px] text-gray-400">Visa, Mastercard, USDT</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navigation Mobile Inférieure -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-cardBg/95 backdrop-blur-md border-t border-gray-800 py-2 px-6 flex justify-around items-center z-50 max-w-md mx-auto">
+        <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center text-brand-500" data-tab="home">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-1">Accueil</span>
+        </button>
+        <button onclick="switchTab('scanner')" class="nav-btn flex flex-col items-center text-gray-400" data-tab="scanner">
+            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+            <span class="text-[10px] mt-1">Listing IA</span>
+        </button>
+        <button onclick="switchTab('market')" class="nav-btn flex flex-col items-center text-gray-400" data-tab="market">
+            <i class="fa-solid fa-earth-americas text-lg"></i>
+            <span class="text-[10px] mt-1">Marché</span>
+        </button>
+        <button onclick="switchTab('wallet')" class="nav-btn flex flex-col items-center text-gray-400" data-tab="wallet">
+            <i class="fa-solid fa-wallet text-lg"></i>
+            <span class="text-[10px] mt-1">Wallet</span>
+        </button>
+    </nav>
+
+    <!-- Logique JavaScript, Persistance & Enregistrement dynamique du Service Worker (Offline) -->
+    <script>
+        // Enregistrement automatique du Service Worker hors-ligne via un Blob JavaScript
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                const CACHE_NAME = 'mastermarket-v5';
+                self.addEventListener('install', e => {
+                    e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(['./'])));
+                });
+                self.addEventListener('fetch', e => {
+                    e.respondWith(
+                        caches.match(e.request).then(response => response || fetch(e.request).catch(() => caches.match('./index.html')))
+                    );
+                });
+            `;
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            navigator.serviceWorker.register(swUrl).catch(err => console.log('SW error:', err));
+        }
+
+        // Détection connexion en ligne / hors-ligne
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        function updateOnlineStatus() {
+            const badge = document.getElementById('offline-badge');
+            if (!navigator.onLine) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+        updateOnlineStatus();
+
+        let currentLanguage = 'fr';
+        let appData = JSON.parse(localStorage.getItem('mastermarket_v5')) || {
+            balance: 4850.00,
+            products: [
+                {
+                    id: 1,
+                    location: "Nouakchott",
+                    agent: "Gemini-3.6",
+                    price: 320,
+                    translations: {
+                        fr: { title: "Coffret Cuir & Bois Précieux", desc: "Artisanat d'art authentique, finitions de haute qualité." },
+                        en: { title: "Handcrafted Leather & Precious Wood Box", desc: "Authentic fine art craft with premium international finish." },
+                        ar: { title: "صندوق من الجلد والخشب الثمين", desc: "حرفية تقليدية أصلية بتشطيبات عالية الجودة." },
+                        es: { title: "Caja de Cuero y Madera Preciosa", desc: "Artesanía fina auténtica con acabados de alta calidad." },
+                        zh: { title: "手工皮革与珍贵木盒", desc: "正宗精美手工艺品，采用优质国际饰面。" }
+                    }
+                }
+            ],
+            activities: [
+                { text: "Application PWA & Offline initialisée", amount: "Actif", time: "À l'instant" }
+            ]
+        };
+
+        function saveData() {
+            localStorage.setItem('mastermarket_v5', JSON.stringify(appData));
+            updateUI();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.getAttribute('data-tab') === tabId) {
+                    btn.classList.remove('text-gray-400');
+                    btn.classList.add('text-brand-500');
+                } else {
+                    btn.classList.remove('text-brand-500');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeGlobalLanguage() {
+            currentLanguage = document.getElementById('global-lang-select').value;
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('home-balance').innerText = `$${appData.balance.toFixed(2)}`;
+            document.getElementById('wallet-balance').innerText = `$${appData.balance.toFixed(2)}`;
+            document.getElementById('market-count').innerText = `${appData.products.length} articles`;
+
+            const marketContainer = document.getElementById('market-list');
+            marketContainer.innerHTML = appData.products.length === 0 ? '<p class="text-xs text-gray-500 text-center py-6">Aucun produit.</p>' : '';
+            
+            appData.products.forEach(p => {
+                const t = p.translations[currentLanguage] || p.translations['fr'];
+                marketContainer.innerHTML += `
+                    <div class="bg-cardBg border border-gray-800 p-4 rounded-2xl space-y-2">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[10px] font-mono text-brand-500 uppercase">${p.location} • AI Core</span>
+                                <h3 class="font-bold text-sm text-white">${t.title}</h3>
+                            </div>
+                            <span class="font-mono font-bold text-emerald-400 text-sm">$${p.price}.00</span>
+                        </div>
+                        <p class="text-xs text-gray-300">${t.desc}</p>
+                    </div>
+                `;
+            });
+
+            const feedContainer = document.getElementById('activity-feed');
+            feedContainer.innerHTML = '';
+            appData.activities.forEach(act => {
+                feedContainer.innerHTML += `
+                    <div class="bg-cardBg border border-gray-800/80 p-3 rounded-xl flex items-center justify-between text-xs">
+                        <div>
+                            <p class="font-semibold">${act.text}</p>
+                            <p class="text-[10px] text-gray-400">${act.time}</p>
+                        </div>
+                        <span class="text-emerald-400 font-bold font-mono">${act.amount}</span>
+                    </div>
+                `;
+            });
+        }
+
+        async function runAiListing() {
+            const promptText = document.getElementById('product-prompt').value;
+            if(!promptText) {
+                alert('Veuillez entrer une description.');
+                return;
+            }
+
+            const btn = document.getElementById('btn-generate');
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Gemini-3.6-flash génère...`;
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const price = Math.floor(Math.random() * 800) + 150;
+                const newProduct = {
+                    id: Date.now(),
+                    location: "Global",
+                    agent: "Gemini-3.6",
+                    price: price,
+                    translations: {
+                        fr: { title: promptText.slice(0, 30), desc: "Produit authentique validé par IA." },
+                        en: { title: promptText.slice(0, 30) + " (Export)", desc: "Authentic product verified by AI." },
+                        ar: { title: "منتج - " + promptText.slice(0, 15), desc: "منتج أصلي معتمد من الذكاء الاصطناعي." },
+                        es: { title: promptText.slice(0, 30) + " (Global)", desc: "Producto auténtico verificado por IA." },
+                        zh: { title: "产品 - " + promptText.slice(0, 15), desc: "经人工智能验证的正宗产品。" }
+                    }
+                };
+
+                appData.products.unshift(newProduct);
+                appData.activities.unshift({
+                    text: `Nouveau listing : ${newProduct.translations.fr.title}`,
+                    amount: `+$${price}.00`,
+                    time: "À l'instant"
+                });
+
+                saveData();
+                document.getElementById('product-prompt').value = '';
+                btn.innerHTML = `<i class="fa-solid fa-brain"></i> Générer & Traduire`;
+                btn.disabled = false;
+                switchTab('market');
+            }, 1000);
+        }
+
+        function simulateWithdraw(gateway) {
+            if(appData.balance <= 0) { alert('Solde insuffisant.'); return; }
+            appData.balance -= 200;
+            appData.activities.unshift({ text: `Retrait ${gateway}`, amount: "-$200.00", time: "À l'instant" });
+            saveData();
+            alert(`Retrait validé vers ${gateway} !`);
+        }
+
+        function clearData() {
+            if(confirm('Réinitialiser ?')) {
+                localStorage.removeItem('mastermarket_v5');
+                location.reload();
+            }
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>
