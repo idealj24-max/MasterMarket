@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MasterMarket - Global Autonomous Commerce</title>
     
-    <!-- PWA Manifest injecté directement (Zéro fichier externe) -->
+    <!-- PWA Manifest injecté directement -->
     <link rel="manifest" href='data:application/json;charset=utf-8,%7B%22name%22%3A%22MasterMarket%22%2C%22short_name%22%3A%22MasterMarket%22%2C%22start_url%22%3A%22./index.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f19%22%2C%22theme_color%22%3A%22%23f97316%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fcdnjs.cloudflare.com%2Fajax%2Flibs%2Ffont-awesome%2F6.4.0%2Fsvgs%2Fsolid%2Fglobe.svg%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D'>
     <meta name="theme-color" content="#f97316">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,14 +40,16 @@
             </div>
             <div>
                 <h1 class="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-gray-200 to-brand-500 bg-clip-text text-transparent">MasterMarket</h1>
-                <p class="text-[10px] text-gray-400 font-mono tracking-wider">Offline-First PWA Core</p>
+                <p class="text-[10px] text-gray-400 font-mono tracking-wider">Live AI Commerce Engine</p>
             </div>
         </div>
         <div class="flex items-center space-x-2">
-            <span id="offline-badge" class="hidden text-[10px] font-mono bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full border border-amber-500/20">Hors-ligne</span>
-            <span class="flex items-center text-[10px] font-mono bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full border border-emerald-500/20">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1"></span> gemini-3.6-flash
+            <span id="api-indicator" class="flex items-center text-[10px] font-mono bg-amber-500/10 text-amber-400 px-2 py-1 rounded-full border border-amber-500/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1"></span> Mode Démo
             </span>
+            <button onclick="openApiModal()" class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 flex items-center justify-center border border-gray-700" title="Configurer Clé API Gemini">
+                <i class="fa-solid fa-key text-xs text-brand-500"></i>
+            </button>
         </div>
     </header>
 
@@ -59,17 +61,31 @@
             <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cardBg to-gray-900 border border-gray-800 p-5 shadow-xl">
                 <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl"></div>
                 <h2 class="text-xl font-bold mb-1">Commerce mondial autonome.</h2>
-                <p class="text-xs text-gray-400 mb-4">Application 100% persistante, multilingue et optimisée pour fonctionner même sans connexion.</p>
+                <p class="text-xs text-gray-400 mb-4">Connectez votre clé API Gemini pour activer l'analyse, la tarification et la traduction multilingue en temps réel.</p>
                 <div class="grid grid-cols-2 gap-3">
                     <div class="bg-darkBg/60 border border-gray-800/80 rounded-xl p-3">
                         <span class="text-[10px] text-gray-400 uppercase font-mono">Solde Escrow</span>
                         <p class="text-lg font-bold text-brand-500" id="home-balance">$4,850.00</p>
                     </div>
                     <div class="bg-darkBg/60 border border-gray-800/80 rounded-xl p-3">
-                        <span class="text-[10px] text-gray-400 uppercase font-mono">Mode PWA</span>
-                        <p class="text-lg font-bold text-emerald-400">Actif / Cache OK</p>
+                        <span class="text-[10px] text-gray-400 uppercase font-mono">Moteur IA</span>
+                        <p class="text-sm font-bold text-emerald-400 font-mono">gemini-3.6-flash</p>
                     </div>
                 </div>
+            </div>
+
+            <!-- Bouton rapide configuration API si non configurée -->
+            <div id="api-banner" onclick="openApiModal()" class="cursor-pointer bg-brand-500/10 border border-brand-500/30 p-3.5 rounded-xl flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-500/20 text-brand-500 flex items-center justify-center">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-white">Activer la Superintelligence Réelle</p>
+                        <p class="text-[10px] text-gray-400">Touchez ici pour coller votre clé API Google AI Studio</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-brand-500 text-xs"></i>
             </div>
 
             <!-- Activité Récente -->
@@ -89,13 +105,20 @@
                     <h2 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-brand-500"></i> Listing & Traduction IA</h2>
                     <span class="text-xs font-mono text-brand-500">gemini-3.6-flash</span>
                 </div>
-                <p class="text-xs text-gray-400">Décrivez votre produit. L'agent IA génère instantanément la fiche et les traductions mondiales.</p>
+                <p class="text-xs text-gray-400">Décrivez votre produit. L'agent IA génère la fiche commerciale, évalue le prix en USD et traduit dans 5 langues.</p>
                 
                 <div class="space-y-3">
-                    <textarea id="product-prompt" rows="3" class="w-full bg-darkBg border border-gray-800 rounded-xl p-3 text-xs focus:outline-none focus:border-brand-500 text-white" placeholder="Ex: Pièce mécanique forgée sur mesure..."></textarea>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Ville / Pays d'origine</label>
+                        <input type="text" id="product-location" value="Nouakchott, Mauritanie" class="w-full bg-darkBg border border-gray-800 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Description du produit ou service</label>
+                        <textarea id="product-prompt" rows="3" class="w-full bg-darkBg border border-gray-800 rounded-xl p-3 text-xs focus:outline-none focus:border-brand-500 text-white" placeholder="Ex: Tapis en pure laine de chameau tissé à la main, 2m x 3m, motifs traditionnels..."></textarea>
+                    </div>
                     
                     <button onclick="runAiListing()" id="btn-generate" class="w-full py-3 bg-gradient-to-r from-brand-600 to-amber-500 text-white font-bold rounded-xl text-sm shadow-lg flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-brain"></i> Générer & Traduire
+                        <i class="fa-solid fa-brain"></i> Générer & Traduire avec Gemini
                     </button>
                 </div>
             </div>
@@ -158,6 +181,29 @@
 
     </main>
 
+    <!-- MODALE CONFIGURATION CLÉ API GEMINI (Stockée localement uniquement) -->
+    <div id="api-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-cardBg border border-gray-800 rounded-2xl w-full max-w-sm p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                <h3 class="font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-key text-brand-500"></i> Configuration Clé API Gemini</h3>
+                <button onclick="closeApiModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-gray-400">Votre clé est enregistrée <strong>uniquement sur votre téléphone</strong> (LocalStorage) et n'est jamais envoyée sur GitHub.</p>
+            <div class="space-y-2">
+                <label class="block text-xs font-medium text-gray-300">Clé API Google AI Studio (AIzaSy...)</label>
+                <input type="password" id="gemini-api-key-input" placeholder="AIzaSy..." class="w-full bg-darkBg border border-gray-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-brand-500">
+            </div>
+            <div class="flex gap-2">
+                <button onclick="saveApiKey()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs">
+                    Enregistrer la Clé
+                </button>
+                <button onclick="deleteApiKey()" class="px-3 py-2.5 bg-red-600/20 text-red-400 border border-red-500/30 font-bold rounded-xl text-xs">
+                    Effacer
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Navigation Mobile Inférieure -->
     <nav class="fixed bottom-0 left-0 right-0 bg-cardBg/95 backdrop-blur-md border-t border-gray-800 py-2 px-6 flex justify-around items-center z-50 max-w-md mx-auto">
         <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center text-brand-500" data-tab="home">
@@ -178,47 +224,75 @@
         </button>
     </nav>
 
-    <!-- Logique JavaScript, Persistance & Enregistrement dynamique du Service Worker (Offline) -->
+    <!-- Logique JavaScript avec Appel Réel API Gemini-3.6-flash -->
     <script>
-        // Enregistrement automatique du Service Worker hors-ligne via un Blob JavaScript
+        // Service Worker Offline
         if ('serviceWorker' in navigator) {
             const swCode = `
-                const CACHE_NAME = 'mastermarket-v5';
-                self.addEventListener('install', e => {
-                    e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(['./'])));
-                });
-                self.addEventListener('fetch', e => {
-                    e.respondWith(
-                        caches.match(e.request).then(response => response || fetch(e.request).catch(() => caches.match('./index.html')))
-                    );
-                });
+                const CACHE_NAME = 'mastermarket-v6';
+                self.addEventListener('install', e => e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./']))));
+                self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./index.html')))));
             `;
-            const blob = new Blob([swCode], { type: 'application/javascript' });
-            const swUrl = URL.createObjectURL(blob);
-            navigator.serviceWorker.register(swUrl).catch(err => console.log('SW error:', err));
+            const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
+            navigator.serviceWorker.register(swUrl).catch(() => {});
         }
 
-        // Détection connexion en ligne / hors-ligne
-        window.addEventListener('online', updateOnlineStatus);
-        window.addEventListener('offline', updateOnlineStatus);
-        function updateOnlineStatus() {
-            const badge = document.getElementById('offline-badge');
-            if (!navigator.onLine) {
-                badge.classList.remove('hidden');
+        // Gestion de la Clé API Gemini
+        function getApiKey() {
+            return localStorage.getItem('mastermarket_gemini_key') || '';
+        }
+
+        function updateApiBadge() {
+            const key = getApiKey();
+            const indicator = document.getElementById('api-indicator');
+            const banner = document.getElementById('api-banner');
+            if (key && key.startsWith('AIza')) {
+                indicator.className = "flex items-center text-[10px] font-mono bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full border border-emerald-500/20";
+                indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1"></span> gemini-3.6-flash LIVE`;
+                banner.classList.add('hidden');
             } else {
-                badge.classList.add('hidden');
+                indicator.className = "flex items-center text-[10px] font-mono bg-amber-500/10 text-amber-400 px-2 py-1 rounded-full border border-amber-500/20";
+                indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1"></span> Mode Démo`;
+                banner.classList.remove('hidden');
             }
         }
-        updateOnlineStatus();
 
+        function openApiModal() {
+            document.getElementById('gemini-api-key-input').value = getApiKey();
+            document.getElementById('api-modal').classList.remove('hidden');
+        }
+
+        function closeApiModal() {
+            document.getElementById('api-modal').classList.add('hidden');
+        }
+
+        function saveApiKey() {
+            const val = document.getElementById('gemini-api-key-input').value.trim();
+            if (!val) {
+                alert('Veuillez coller une clé API valide.');
+                return;
+            }
+            localStorage.setItem('mastermarket_gemini_key', val);
+            updateApiBadge();
+            closeApiModal();
+            alert('Clé API enregistrée avec succès ! Le moteur réel gemini-3.6-flash est maintenant actif.');
+        }
+
+        function deleteApiKey() {
+            localStorage.removeItem('mastermarket_gemini_key');
+            document.getElementById('gemini-api-key-input').value = '';
+            updateApiBadge();
+            closeApiModal();
+        }
+
+        // Données de l'application
         let currentLanguage = 'fr';
-        let appData = JSON.parse(localStorage.getItem('mastermarket_v5')) || {
+        let appData = JSON.parse(localStorage.getItem('mastermarket_v6')) || {
             balance: 4850.00,
             products: [
                 {
                     id: 1,
-                    location: "Nouakchott",
-                    agent: "Gemini-3.6",
+                    location: "Nouakchott, Mauritanie",
                     price: 320,
                     translations: {
                         fr: { title: "Coffret Cuir & Bois Précieux", desc: "Artisanat d'art authentique, finitions de haute qualité." },
@@ -230,12 +304,12 @@
                 }
             ],
             activities: [
-                { text: "Application PWA & Offline initialisée", amount: "Actif", time: "À l'instant" }
+                { text: "MasterMarket v6 prêt (API & Offline)", amount: "Actif", time: "À l'instant" }
             ]
         };
 
         function saveData() {
-            localStorage.setItem('mastermarket_v5', JSON.stringify(appData));
+            localStorage.setItem('mastermarket_v6', JSON.stringify(appData));
             updateUI();
         }
 
@@ -274,7 +348,7 @@
                     <div class="bg-cardBg border border-gray-800 p-4 rounded-2xl space-y-2">
                         <div class="flex justify-between items-start">
                             <div>
-                                <span class="text-[10px] font-mono text-brand-500 uppercase">${p.location} • AI Core</span>
+                                <span class="text-[10px] font-mono text-brand-500 uppercase">${p.location}</span>
                                 <h3 class="font-bold text-sm text-white">${t.title}</h3>
                             </div>
                             <span class="font-mono font-bold text-emerald-400 text-sm">$${p.price}.00</span>
@@ -299,46 +373,88 @@
             });
         }
 
+        // Appel réel à l'API Gemini 3.6 Flash (avec repli automatique si pas de clé)
         async function runAiListing() {
-            const promptText = document.getElementById('product-prompt').value;
+            const promptText = document.getElementById('product-prompt').value.trim();
+            const locationText = document.getElementById('product-location').value.trim() || "Global";
             if(!promptText) {
                 alert('Veuillez entrer une description.');
                 return;
             }
 
             const btn = document.getElementById('btn-generate');
-            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Gemini-3.6-flash génère...`;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Gemini-3.6-flash analyse...`;
             btn.disabled = true;
 
-            setTimeout(() => {
-                const price = Math.floor(Math.random() * 800) + 150;
-                const newProduct = {
-                    id: Date.now(),
-                    location: "Global",
-                    agent: "Gemini-3.6",
-                    price: price,
-                    translations: {
-                        fr: { title: promptText.slice(0, 30), desc: "Produit authentique validé par IA." },
-                        en: { title: promptText.slice(0, 30) + " (Export)", desc: "Authentic product verified by AI." },
-                        ar: { title: "منتج - " + promptText.slice(0, 15), desc: "منتج أصلي معتمد من الذكاء الاصطناعي." },
-                        es: { title: promptText.slice(0, 30) + " (Global)", desc: "Producto auténtico verificado por IA." },
-                        zh: { title: "产品 - " + promptText.slice(0, 15), desc: "经人工智能验证的正宗产品。" }
-                    }
-                };
+            const apiKey = getApiKey();
 
-                appData.products.unshift(newProduct);
-                appData.activities.unshift({
-                    text: `Nouveau listing : ${newProduct.translations.fr.title}`,
-                    amount: `+$${price}.00`,
-                    time: "À l'instant"
-                });
+            if (apiKey) {
+                try {
+                    const systemInstruction = `Tu es l'agent IA de commerce mondial MasterMarket. Analyse cette description de produit : "${promptText}" (origine: ${locationText}). Estime un prix de vente international réaliste en USD (nombre entier uniquement) et génère un titre vendeur et une description commerciale attractive en 5 langues (fr, en, ar, es, zh). Réponds UNIQUEMENT au format JSON strict sans markdown : {"price": 250, "translations": {"fr": {"title": "...", "desc": "..."}, "en": {"title": "...", "desc": "..."}, "ar": {"title": "...", "desc": "..."}, "es": {"title": "...", "desc": "..."}, "zh": {"title": "...", "desc": "..."}}}`;
 
-                saveData();
-                document.getElementById('product-prompt').value = '';
-                btn.innerHTML = `<i class="fa-solid fa-brain"></i> Générer & Traduire`;
-                btn.disabled = false;
-                switchTab('market');
-            }, 1000);
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: systemInstruction }] }]
+                        })
+                    });
+
+                    const data = await response.json();
+                    if (data.error) throw new Error(data.error.message);
+
+                    let rawText = data.candidates[0].content.parts[0].text;
+                    rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
+                    const parsed = JSON.parse(rawText);
+
+                    const newProduct = {
+                        id: Date.now(),
+                        location: locationText,
+                        price: parsed.price || 199,
+                        translations: parsed.translations
+                    };
+
+                    appData.products.unshift(newProduct);
+                    appData.activities.unshift({
+                        text: `IA Live : ${newProduct.translations.fr.title}`,
+                        amount: `+$${newProduct.price}.00`,
+                        time: "À l'instant"
+                    });
+
+                    saveData();
+                    document.getElementById('product-prompt').value = '';
+                    switchTab('market');
+                } catch (err) {
+                    alert("Erreur API Gemini : " + err.message + "\nVérifiez votre clé API.");
+                } finally {
+                    btn.innerHTML = `<i class="fa-solid fa-brain"></i> Générer & Traduire avec Gemini`;
+                    btn.disabled = false;
+                }
+            } else {
+                // Mode démo si l'utilisateur n'a pas encore mis sa clé API
+                setTimeout(() => {
+                    const price = Math.floor(Math.random() * 500) + 120;
+                    const newProduct = {
+                        id: Date.now(),
+                        location: locationText,
+                        price: price,
+                        translations: {
+                            fr: { title: promptText.slice(0, 30), desc: "Produit authentique certifié (Mode Démo)." },
+                            en: { title: promptText.slice(0, 30) + " (Export)", desc: "Authentic certified product (Demo Mode)." },
+                            ar: { title: "منتج - " + promptText.slice(0, 15), desc: "منتج أصلي معتمد (وضع تجريبي)." },
+                            es: { title: promptText.slice(0, 30) + " (Global)", desc: "Producto auténtico certificado (Modo Demo)." },
+                            zh: { title: "产品 - " + promptText.slice(0, 15), desc: "正宗认证产品（演示模式）。" }
+                        }
+                    };
+                    appData.products.unshift(newProduct);
+                    appData.activities.unshift({ text: `Listing Démo : ${newProduct.translations.fr.title}`, amount: `+$${price}.00`, time: "À l'instant" });
+                    saveData();
+                    document.getElementById('product-prompt').value = '';
+                    btn.innerHTML = `<i class="fa-solid fa-brain"></i> Générer & Traduire avec Gemini`;
+                    btn.disabled = false;
+                    switchTab('market');
+                }, 900);
+            }
         }
 
         function simulateWithdraw(gateway) {
@@ -350,12 +466,13 @@
         }
 
         function clearData() {
-            if(confirm('Réinitialiser ?')) {
-                localStorage.removeItem('mastermarket_v5');
+            if(confirm('Réinitialiser les produits et le solde ?')) {
+                localStorage.removeItem('mastermarket_v6');
                 location.reload();
             }
         }
 
+        updateApiBadge();
         updateUI();
     </script>
 </body>
